@@ -1,0 +1,72 @@
+{
+  "agents": [
+    {
+      "agent_id": "planner-agent",
+      "version": "0.1.0",
+      "name": "Planner Agent",
+      "description": "Plans complex tasks and delegates concrete work through the Gateway.",
+      "runtime": "deepagents",
+      "endpoint": "http://localhost:8010",
+      "capabilities": [
+        {
+          "name": "plan_and_delegate",
+          "description": "Plan a task and call worker-agent."
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "goal": {
+            "type": "string"
+          }
+        },
+        "required": ["goal"]
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "tools": [],
+      "permissions": {
+        "scopes": ["agent:invoke"],
+        "allowed_agents": ["worker-agent"],
+        "allowed_tools": []
+      },
+      "model_preferences": [],
+      "metadata": {}
+    },
+    {
+      "agent_id": "worker-agent",
+      "version": "0.1.0",
+      "name": "Worker Agent",
+      "description": "Executes concrete subtasks for planner-agent.",
+      "runtime": "custom",
+      "endpoint": "http://localhost:8011",
+      "capabilities": [
+        {
+          "name": "execute_task",
+          "description": "Run a single planned task."
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "task": {
+            "type": "string"
+          }
+        },
+        "required": ["task"]
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "tools": [],
+      "permissions": {
+        "scopes": ["agent:invoke"],
+        "allowed_agents": [],
+        "allowed_tools": []
+      },
+      "model_preferences": [],
+      "metadata": {}
+    }
+  ]
+}
